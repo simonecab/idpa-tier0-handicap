@@ -236,20 +236,20 @@ function render(){
     `<div class="stat"><span>Con handicap</span><b>${con.length}</b></div>`+
     `<div class="stat"><span>Meglio del proprio TT</span><b>${migl} / ${con.length}</b></div>`+
     (stimati?`<div class="stat"><span>Indice gara</span><b class="dim">n.d.</b><span>serve il n. colpi vero</span></div>`:`<div class="stat"><span>Indice gara (mediana rapporti)</span><b>${fmt(idx,2)}</b></div>`);
-  let h=`<thead><tr><th>Pos</th><th>Tiratore</th><th>Div/Cls</th><th class="num opt">Punteggio</th><th class="num">TT hcp</th><th class="num opt">Gare</th><th class="num">TT gara</th><th class="num">Rapp.</th><th class="num opt">Variaz.</th><th class="num opt">Netto gara</th></tr></thead><tbody>`;
+  let h=`<thead><tr><th>Pos</th><th>Tiratore</th><th>Div/Cls</th><th class="num opt">Final</th><th class="num">TT gara</th><th class="num">TT medio</th><th class="num opt">Gare</th><th class="num">Variaz.</th><th class="num opt">Netto gara</th></tr></thead><tbody>`;
   con.forEach((x,i)=>{
     const p=i+1, rc=p===1?'r1':p===2?'r2':p===3?'r3':'';
     const v=(x.rap-1)*100, cl=x.rap<1?'better':'worse';
     h+=`<tr><td class="rk ${rc}">${p}</td><td class="nm">${esc(x.nome)}</td><td class="dim">${x.div}/${x.cls}</td>
-      <td class="num opt">${fmt(x.score,2)}</td><td class="num">${fmt(x.h.tt)}<span class="dim opt"> ±${fmt(x.h.sd,2)}</span></td>
-      <td class="num dim opt">${x.h.ng}</td><td class="num">${fmt(x.ttg)}</td>
-      <td class="num ${cl}">${fmt(x.rap)}</td><td class="num ${cl} opt">${v>0?'+':''}${fmt(v,1)}%</td>
+      <td class="num opt">${fmt(x.score,2)}</td><td class="num">${fmt(x.ttg)}</td>
+      <td class="num">${fmt(x.h.tt)}<span class="dim opt"> ±${fmt(x.h.sd,2)}</span></td>
+      <td class="num dim opt">${x.h.ng}</td><td class="num ${cl}">${v>0?'+':''}${fmt(v,1)}%</td>
       <td class="num opt">${fmt(x.netto)}</td></tr>`;
   });
   document.getElementById('tab').innerHTML=h+'</tbody>';
   let s='';
   if(senza.length){
-    s+=`<div class="sect">Senza TT handicap in questa divisione (${senza.length})</div><div class="wrap"><table><thead><tr><th>Tiratore</th><th>Div/Cls</th><th class="num">Punteggio</th><th class="num">TT gara</th></tr></thead><tbody>`;
+    s+=`<div class="sect">Senza TT handicap in questa divisione (${senza.length})</div><div class="wrap"><table><thead><tr><th>Tiratore</th><th>Div/Cls</th><th class="num">Final</th><th class="num">TT gara</th></tr></thead><tbody>`;
     senza.sort((a,b)=>a.ttg-b.ttg).forEach(x=>s+=`<tr><td>${esc(x.nome)}</td><td class="dim">${x.div}/${x.cls}</td><td class="num">${fmt(x.score,2)}</td><td class="num">${fmt(x.ttg)}</td></tr>`);
     s+='</tbody></table></div>';
   }
@@ -260,9 +260,9 @@ function render(){
 function esporta(){
   if(!ultimo)return;
   const n=x=>String(x).replace('.',',');
-  let csv='﻿pos;tiratore;divisione;classe;punteggio;tt_handicap;dev_std;gare_handicap;tt_gara;rapporto;variazione_pct;al_netto_gara\n';
-  ultimo.con.forEach((x,i)=>csv+=[i+1,`"${x.nome}"`,x.div,x.cls,n(x.score.toFixed(2)),n(x.h.tt.toFixed(3)),n(x.h.sd.toFixed(3)),x.h.ng,n(x.ttg.toFixed(3)),n(x.rap.toFixed(3)),n(((x.rap-1)*100).toFixed(1)),n(x.netto.toFixed(3))].join(';')+'\n');
-  ultimo.senza.forEach(x=>csv+=['',`"${x.nome}"`,x.div,x.cls,n(x.score.toFixed(2)),'','','',n(x.ttg.toFixed(3)),'','',''].join(';')+'\n');
+  let csv='﻿pos;tiratore;divisione;classe;final;tt_gara;tt_medio;dev_std;gare_handicap;variazione_pct;al_netto_gara\n';
+  ultimo.con.forEach((x,i)=>csv+=[i+1,`"${x.nome}"`,x.div,x.cls,n(x.score.toFixed(2)),n(x.ttg.toFixed(3)),n(x.h.tt.toFixed(3)),n(x.h.sd.toFixed(3)),x.h.ng,n(((x.rap-1)*100).toFixed(1)),n(x.netto.toFixed(3))].join(';')+'\n');
+  ultimo.senza.forEach(x=>csv+=['',`"${x.nome}"`,x.div,x.cls,n(x.score.toFixed(2)),n(x.ttg.toFixed(3)),'','','','',''].join(';')+'\n');
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
   a.download='classifica_tt_'+(garaNome.replace(/\.csv$/i,'')||'gara')+'.csv'; a.click();
