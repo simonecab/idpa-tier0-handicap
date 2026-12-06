@@ -283,13 +283,13 @@ table.rtab tbody tr:hover td { background: var(--card); }
     <div class="fc-label">Risultati PractiScore</div>
     <div class="fc-name" id="name-results">Seleziona il CSV…</div>
     <div class="fc-hint">export standard IDPA Match Director</div>
-    <input type="file" id="inp-results" accept=".csv">
+    <input type="file" id="inp-results">
   </div>
   <div class="file-card" id="card-teams" onclick="document.getElementById('inp-teams').click()">
     <div class="fc-label">Squadre</div>
     <div class="fc-name" id="name-teams">Seleziona il CSV…</div>
     <div class="fc-hint">colonne: nome cognome · tessera idpa · squadra</div>
-    <input type="file" id="inp-teams" accept=".csv">
+    <input type="file" id="inp-teams">
   </div>
 </div>
 
@@ -742,7 +742,7 @@ function renderOptions() {
 // ─── FILE LOADING ───────────────────────────────────────────────────────────
 function wireFiles() {
   document.getElementById('inp-results').addEventListener('change', function () {
-    const f = this.files[0]; if (!f) return;
+    const f = this.files[0]; if (!f) return; if (!/\.csv$/i.test(f.name)) { alert('Il file selezionato non è un CSV: ' + f.name); this.value = ''; return; }
     document.getElementById('name-results').textContent = f.name;
     const rd = new FileReader();
     rd.onload = e => {
@@ -755,7 +755,7 @@ function wireFiles() {
   });
 
   document.getElementById('inp-teams').addEventListener('change', function () {
-    const f = this.files[0]; if (!f) return;
+    const f = this.files[0]; if (!f) return; if (!/\.csv$/i.test(f.name)) { alert('Il file selezionato non è un CSV: ' + f.name); this.value = ''; return; }
     document.getElementById('name-teams').textContent = f.name;
     const rd = new FileReader();
     rd.onload = e => {

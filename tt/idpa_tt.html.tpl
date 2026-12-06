@@ -62,7 +62,7 @@ TT gara = punteggio finale (PD e penalità incluse) / colpi minimi. Rapporto = T
     <div class="lbl">Risultati gara (CSV PractiScore)</div>
     <div class="val" id="nGara">Seleziona il CSV…</div>
     <div class="hint">export standard IDPA</div>
-    <input type="file" id="fGara" accept=".csv">
+    <input type="file" id="fGara">
   </div>
   <div class="card ok" id="cTT" style="cursor:default">
     <div class="lbl">Tabella TT handicap</div>
@@ -183,7 +183,7 @@ function stimaColpi(){
   aggiorna();
 }
 document.getElementById('fGara').addEventListener('change',function(){
-  const f=this.files[0]; if(!f)return;
+  const f=this.files[0]; if(!f)return; if (!/\.csv$/i.test(f.name)) { alert('Il file selezionato non è un CSV: ' + f.name); this.value = ''; return; }
   const rd=new FileReader(); rd.onload=e=>{
     const rows=parseCSV(e.target.result);
     if(!rows.length||!('Total Score' in rows[0])||!('Division' in rows[0])){ msg('err','Il file non sembra un export risultati PractiScore (mancano Total Score / Division).'); gara=null; aggiorna(); return; }
