@@ -1,4 +1,4 @@
-# colpi minimi per i 30 file gara (da Sheet IDPA_gare_colpi_minimi_2025_2026, foglio Gare); None = ND
+# colpi minimi per i 31 file gara (da Sheet IDPA_gare_colpi_minimi_2025_2026, foglio Gare); None = ND
 COLPI = {
  '2025-01-25 Welcome Pirates':126, '2025-02-08 The Avengers THOR':133, '2025-02-21 Si Ricomincia 2025':110,
  '2025-03-02 Carnival Party II - Tier 1 Open':105, '2025-03-08 The Dark Lady':130, '2025-03-29 Welcome Mountain IDPA Game':125,
@@ -9,4 +9,5 @@ COLPI = {
  '2026-01-24 THE KNIGHTS':121, '2026-02-21 Four 4 Slam Sermoneta':134, '2026-03-01 Winter Cup 2026 Tier 1':None,
  '2026-03-14 THE DARK LADY II':125, '2026-05-08 LAWLESS':155, '2026-05-22 Capital Cup 2026':144,
  '2026-06-26 MEDITERRANEAN CUP 2026 T2':131, '2026-09-04 Tuscia Land 2026':139, '2026-09-26 Traing Day':80,
- '2026-10-17 ETRURIA SHOOTING CHALLENGE':None, '2026-10-31 Bloody Hallowen':121, '2026-11-05 2026 Glock IDPA Italian National - Tier 4':203}
+ '2026-10-17 ETRURIA SHOOTING CHALLENGE':None, '2026-10-31 Bloody Hallowen':121, '2026-11-05 2026 Glock IDPA Italian National - Tier 4':203,
+ '2026-12-05 mercatini di natale':105}
